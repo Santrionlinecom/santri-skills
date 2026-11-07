@@ -1,0 +1,26 @@
+{
+  "name": "santri-skills",
+  "description": "Agent skills for trustworthy Islamic and Indonesian content: hadith takhrij, Qur'an ayah verification, Arabic text QA, Aswaja framing, kitab citation, visual safety, claim checks, captions and a human review gate.",
+  "owner": {
+    "name": "SantriOnline",
+    "url": "https://santrionline.com"
+  },
+  "plugins": [
+    {
+      "name": "santri-skills",
+      "source": "./",
+      "description": "Agent skills for trustworthy Islamic and Indonesian content: hadith takhrij, Qur'an ayah verification, Arabic text QA, Aswaja framing, kitab citation, visual safety, claim checks, captions and a human review gate.",
+      "version": "0.1.0",
+      "category": "content",
+      "keywords": [
+        "islam",
+        "quran",
+        "hadith",
+        "arabic",
+        "indonesia",
+        "aswaja",
+        "content-review"
+      ]
+    }
+  ]
+}
