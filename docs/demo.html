@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>santri-skills demo card</title>
+<!-- Source for docs/demo.png. Render at 1200x630 with a headless browser screenshot. -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; background: #ffffff; }
+  body { font-family: "Segoe UI", "Inter", "Noto Sans", Arial, sans-serif; color: #0f172a; padding: 40px 52px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .brand { font-size: 20px; font-weight: 700; color: #047857; letter-spacing: .2px; }
+  .brand span { color: #64748b; font-weight: 500; }
+  .count { font-size: 16px; color: #64748b; }
+  h1 { font-size: 50px; line-height: 1.1; margin: 16px 0 28px; font-weight: 800; letter-spacing: -0.8px; }
+  h1 em { font-style: normal; color: #047857; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .card { border-radius: 18px; padding: 22px 24px; height: 372px; display: flex; flex-direction: column; }
+  .before { background: #fff7f7; border: 2px solid #fecaca; }
+  .after  { background: #f3fbf7; border: 2px solid #a7f3d0; }
+  .label { font-size: 14px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 12px; }
+  .before .label { color: #b91c1c; }
+  .after .label  { color: #047857; }
+  .q { font-size: 15px; color: #475569; margin-bottom: 10px; }
+  .a { font-size: 19px; line-height: 1.45; background: #fff; border-radius: 12px; padding: 14px 16px; border: 1px solid #e2e8f0; }
+  .bad  { color: #b91c1c; font-weight: 700; text-decoration: underline wavy #f87171; text-underline-offset: 4px; }
+  .good { color: #047857; font-weight: 700; }
+  ul { list-style: none; margin-top: auto; font-size: 15.5px; line-height: 1.75; }
+  .before li::before { content: "\2717  "; color: #dc2626; font-weight: 800; }
+  .after li::before  { content: "\2713  "; color: #059669; font-weight: 800; }
+  .foot { margin-top: 20px; display: flex; justify-content: space-between; font-size: 16px; color: #475569; }
+  code { font-family: "Cascadia Mono", "DejaVu Sans Mono", monospace; background: #f1f5f9; padding: 4px 10px; border-radius: 8px; color: #0f172a; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">santri-skills <span>· agent skills for trustworthy Islamic content</span></div>
+    <div class="count">9 skills · Claude Code · Codex · Cursor · OpenCode</div>
+  </div>
+  <h1>Stop your AI from <em>inventing hadith numbers.</em></h1>
+  <div class="cols">
+    <div class="card before">
+      <div class="label">Before</div>
+      <div class="q">Prompt: "Give me a hadith about intention."</div>
+      <div class="a">"Deeds are only by intentions."<br>
+        (Narrated by <span class="bad">Abu Hurairah</span>, <span class="bad">Bukhari no. 8012</span>, sahih)</div>
+      <ul>
+        <li>No. 8012 does not exist (al-Bukhari ends at 7563)</li>
+        <li>Wrong narrator</li>
+        <li>Nothing was checked</li>
+      </ul>
+    </div>
+    <div class="card after">
+      <div class="label">After · hadith-takhrij</div>
+      <div class="q">Same prompt, with the skill loaded</div>
+      <div class="a">"Deeds are only by intentions."<br>
+        (<span class="good">Sahih al-Bukhari 1</span> &amp; <span class="good">Sahih Muslim 1907</span>, narrated by <span class="good">'Umar ibn al-Khattab</span>)</div>
+      <ul>
+        <li>Numbers opened and verified on the entry</li>
+        <li>Narrator matches the entry</li>
+        <li>Sent to a human reviewer before publishing</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">
+    <div><code>npx skills add Santrionlinecom/santri-skills</code></div>
+    <div>Illustrative example · not a fatwa engine</div>
+  </div>
+</body>
+</html>

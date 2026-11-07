@@ -66,9 +66,11 @@ Many scholars, among them an-Nawawi in the introduction to *al-Adzkar*, permit c
 
 ## Worked example (illustrative)
 
-Draft: *"The Prophet ﷺ said: deeds are only by intentions (HR. Bukhari no. 54)."*
-Check: sunnah.com shows the hadith of intention, narrated by 'Umar ibn al-Khattab, as Sahih al-Bukhari 1, and in Sahih Muslim as 1907.
+Draft (typical model output): *"The Prophet ﷺ said: deeds are only by intentions (narrated by Abu Hurairah, HR. Bukhari no. 8012, sahih)."*
+Check: the common numbering of Sahih al-Bukhari ends at 7563, so no. 8012 cannot exist. sunnah.com shows the hadith of intention as Sahih al-Bukhari 1, narrated by 'Umar ibn al-Khattab (not Abu Hurairah), and as Sahih Muslim 1907.
 Fixed: *"Rasulullah ﷺ bersabda: 'Sesungguhnya amal itu tergantung niatnya.' (HR. al-Bukhari no. 1 dan Muslim no. 1907, dari 'Umar bin al-Khaththab)."*
+
+Note: al-Bukhari repeats some hadith in several chapters, so one hadith can have several correct numbers (the hadith of intention also appears as no. 54). A different number is not automatically wrong; open it and see. Cite the entry you actually opened.
 
 ## Pitfalls
 
