@@ -4,7 +4,7 @@
 9 agent skills that make Claude Code, Codex, Cursor, OpenCode and Hermes write Islamic and Indonesian content that a teacher can actually check.</p>
 
 <p align="center">
-<a href="#install">Install</a> · <a href="#the-skills">Skills</a> · <a href="#how-it-works">How it works</a> · <a href="#principles">Principles</a> · <a href="#bahasa-indonesia">Bahasa Indonesia</a>
+<a href="#install">Install</a> · <a href="#the-skills">Skills</a> · <a href="#how-it-works">How it works</a> · <a href="#principles">Principles</a> · <a href="#case-study-santrionline">Case study</a> · <a href="#bahasa-indonesia">Bahasa Indonesia</a>
 </p>
 
 <p align="center">
@@ -33,6 +33,19 @@ Add `-a claude-code`, `-a codex`, `-a cursor`, `-a opencode` or `-a hermes-agent
 /plugin marketplace add Santrionlinecom/santri-skills
 /plugin install santri-skills@santri-skills
 ```
+
+**Hermes Agent (portable plugin):**
+
+```bash
+hermes plugins install Santrionlinecom/santri-skills --no-enable
+hermes plugins enable santri-skills
+```
+
+The repository root carries an Agent Plugins v1 `plugin.json`, so Hermes loads the nine skills as
+`santri-skills:<skill>` (for example `santri-skills:hadith-takhrij`). There is no plugin code, no MCP
+server and no credential: only `SKILL.md` files, references and two stdlib scripts the agent can run
+on request. The only script that goes online is `verify_arabic.py --ayah`, which fetches that ayah
+from `api.quran.com` to compare it.
 
 **Manual:** copy the folders you want from `skills/` into `~/.claude/skills/` (Claude Code), `~/.agents/skills/` (agents that read the shared directory), or your agent's skills directory (Hermes, OpenCode, Cursor and others that read `SKILL.md`).
 
@@ -92,6 +105,28 @@ python3 skills/religious-content-review-gate/scripts/find_uncited.py draft.md
 - **If in doubt, drop it.** A missing hadith costs nothing; a fabricated one cannot be fully retracted.
 - **Show the source.** Collection + number + edition, surah:ayah, author + title + page.
 - **Adab over virality.** No takfir, no sectarian provocation, no clickbait that misrepresents.
+
+## Case study: SantriOnline
+
+santri-skills is maintained by [SantriOnline](https://santrionline.com), a one-person Islamic
+education business in Batu, Indonesia. Its web app, [app.santrionline.com](https://app.santrionline.com),
+has a library of vowelled kitab, a Qur'an reader, *Cari Isi Kitab* (questions answered from quotes of
+the kitab, with their references) and Arabic tools such as automatic harakat and i'rab. Much of the
+site's content is drafted with AI agents, including a Hermes profile, so the mistakes this pack
+targets come up there every day.
+
+What the live site does that these skills ask of an agent:
+
+| On app.santrionline.com | Skill |
+|---|---|
+| Every dalil is shown with the kitab name and its number or page | `kitab-citation`, `hadith-takhrij` |
+| Religious material is published only after the site's manager reviews it | `religious-content-review-gate` |
+| The harakat tool rejects AI output that changes any letter of the input | `arabic-text-qa`, `quran-ayah-verification` |
+| Answers quote the kitab and tell readers to settle rulings with a teacher | `aswaja-content-vetting`, "not a fatwa engine" |
+
+The SantriOnline Hermes profile runs its own, more specific versions of these checks, tied to the
+site's private database. This pack is the general part, with nothing private in it. It does not make
+the site error-free: corrections with sources are welcome (see [Contributing](#contributing)).
 
 ## Limits
 
