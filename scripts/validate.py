@@ -29,6 +29,10 @@ PRIVATE = [
     "/home/", "yogik", "d:\\", "telegram",
     ".hermes",
 ]
+# Extra maintainer-only terms (one per line), kept out of git: scripts/private-terms.txt
+_LOCAL = Path(__file__).resolve().parent / "private-terms.txt"
+if _LOCAL.exists():
+    PRIVATE += [t.strip().lower() for t in _LOCAL.read_text(encoding="utf-8").splitlines() if t.strip() and not t.startswith("#")]
 # Public strings that legitimately contain a private token.
 ALLOW = ["masyogik.santrionline.com", "masyogik@santrionline.com"]
 
@@ -121,7 +125,7 @@ def check_links() -> None:
 
 def check_private() -> None:
     for f in iter_files():
-        if f.resolve() == SELF or (f.suffix not in TEXT_EXT):
+        if f.resolve() in (SELF, _LOCAL) or (f.suffix not in TEXT_EXT):
             continue
         try:
             text = f.read_text(encoding="utf-8").lower()
