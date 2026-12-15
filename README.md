@@ -1,14 +1,14 @@
 <h1 align="center">santri-skills</h1>
 
 <p align="center"><b>Stop your AI from inventing hadith numbers.</b><br>
-9 agent skills that make Claude Code, Codex, Cursor, OpenCode and Hermes write Islamic and Indonesian content that a teacher can actually check.</p>
+9 agent skills that make Claude Code, Codex, Cursor, OpenCode and Hermes write Islamic and Indonesian content that a teacher can actually check,<br>plus 10 general workflow skills, one for each of the WEF's top 10 skills for 2027.</p>
 
 <p align="center">
-<a href="#install">Install</a> · <a href="#the-skills">Skills</a> · <a href="#how-it-works">How it works</a> · <a href="#principles">Principles</a> · <a href="#case-study-santrionline">Case study</a> · <a href="#bahasa-indonesia">Bahasa Indonesia</a>
+<a href="#install">Install</a> · <a href="#the-skills">Skills</a> · <a href="#workflow-skills-wef-top-10-skills-for-2027">Workflow skills</a> · <a href="#how-it-works">How it works</a> · <a href="#principles">Principles</a> · <a href="#case-study-santrionline">Case study</a> · <a href="#bahasa-indonesia">Bahasa Indonesia</a>
 </p>
 
 <p align="center">
-<img alt="Agent Skills: 9" src="https://img.shields.io/badge/agent%20skills-9-047857">
+<img alt="Agent Skills: 19" src="https://img.shields.io/badge/agent%20skills-19-047857">
 <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-0f172a">
 <img alt="Dependencies: 0" src="https://img.shields.io/badge/dependencies-0-047857">
 <img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-blue">
@@ -41,7 +41,7 @@ hermes plugins install Santrionlinecom/santri-skills --no-enable
 hermes plugins enable santri-skills
 ```
 
-The repository root carries an Agent Plugins v1 `plugin.json`, so Hermes loads the nine skills as
+The repository root carries an Agent Plugins v1 `plugin.json`, so Hermes loads every skill as
 `santri-skills:<skill>` (for example `santri-skills:hadith-takhrij`). There is no plugin code, no MCP
 server and no credential: only `SKILL.md` files, references and two stdlib scripts the agent can run
 on request. The only script that goes online is `verify_arabic.py --ayah`, which fetches that ayah
@@ -78,6 +78,25 @@ Illustrative example. The model output on the left is the kind of answer languag
 | [`islamic-claim-assessment`](skills/islamic-claim-assessment/SKILL.md) | "Is this viral post true?" | Split into claims, trace sources, compare with primary texts, verdict per claim, respectful reply template |
 | [`indonesian-islamic-captions`](skills/indonesian-islamic-captions/SKILL.md) | Social captions in Bahasa Indonesia | Warm hook, verified facts, one comment invitation, credit, 5 hashtags, per-platform limits, no clickbait or income/medical promises |
 | [`religious-content-review-gate`](skills/religious-content-review-gate/SKILL.md) | Before anything religious is published | Draft → checks → uncited-claims list (`find_uncited.py`) → explicit approval keyword from a human reviewer → publish → audit log |
+
+## Workflow skills (WEF top 10 skills for 2027)
+
+The World Economic Forum's *Future of Jobs Report 2023* lists the skills businesses rank as rising most in importance by 2027. Each skill below turns one of them into a procedure an AI agent can follow, rewritten from workflows SantriOnline runs every day. Every skill ships a stdlib Python script with `--self-test`; none of them contains religious content.
+
+| WEF skill | Skill | Use it when | What it makes the agent do |
+|---|---|---|---|
+| Analytical thinking | [`evidence-based-tool-evaluation`](skills/evidence-based-tool-evaluation/SKILL.md) | Deciding whether a tool, API or AI model fits | Label every claim Observed/Documented/User-reported/Inferred/Unknown, score only on evidence, convert prices to cost per unit of work (`eval_scorecard.py`) |
+| Creative thinking | [`growth-hook-teardown`](skills/growth-hook-teardown/SKILL.md) | Adapting a viral post or funnel | Read the real evidence, name the mechanism, count extra hops, design one small experiment (`keyword_variants.py`) |
+| AI and big data | [`multi-llm-quality-gate`](skills/multi-llm-quality-gate/SKILL.md) | AI-written content must pass a bar | Two independent validators, rewrite, recheck; scores decide, labels never; technical errors hold (`gate.py`) |
+| Leadership and social influence | [`verifiable-task-briefs`](skills/verifiable-task-briefs/SKILL.md) | Delegating to an agent or a teammate | Numeric scope, source manifest, facts vs assumptions, testable criteria, explicit not-included list (`brief_lint.py`) |
+| Resilience, flexibility and agility | [`agent-timeout-recovery`](skills/agent-timeout-recovery/SKILL.md) | A delegated agent timed out or died | Inventory partial work, verify claims, resume only the remaining steps (`salvage_inventory.py`) |
+| Curiosity and lifelong learning | [`daily-learning-streaks`](skills/daily-learning-streaks/SKILL.md) | Building daily lessons and streaks | Fair unlock contract, local-date conversion, submit-time checks, behavior tests (`streak.py`) |
+| Technological literacy | [`dirty-repo-git-safety`](skills/dirty-repo-git-safety/SKILL.md) | An agent runs git in a repo with unsaved work | Baseline, read the dirty tree, stage named paths only, safe replacements for reset/clean/stash (`dirty_tree_report.py`) |
+| Design and user experience | [`annotated-app-screenshots`](skills/annotated-app-screenshots/SKILL.md) | Writing app guides with phone screenshots | Features from code, fake data, numbered badges that never cover text, visual QA (`badge_placer.py`) |
+| Motivation and self-awareness | [`honest-weekly-review`](skills/honest-weekly-review/SKILL.md) | Weekly review of several projects | Money > buyer questions > usage > likes; keep, fix, pause or stop; hours vs signal (`weekly_review.py`) |
+| Empathy and active listening | [`empathetic-support-replies`](skills/empathetic-support-replies/SKILL.md) | A customer complaint arrives | Mirror the problem, triage P1-P4, known vs checking, never 'fixed' without proof (`triage.py`) |
+
+Install only these, for example: `npx skills add Santrionlinecom/santri-skills --skill verifiable-task-briefs`.
 
 ## How it works
 
@@ -156,7 +175,7 @@ Need help building trustworthy Islamic AI? https://masyogik.santrionline.com
 
 ## Bahasa Indonesia
 
-**Hentikan AI Anda mengarang nomor hadits.** santri-skills adalah 9 *agent skill* yang membuat Claude Code, Codex, Cursor, OpenCode dan Hermes menulis konten Islam dan konten berbahasa Indonesia yang bisa diperiksa oleh guru.
+**Hentikan AI Anda mengarang nomor hadits.** santri-skills berisi 9 *agent skill* yang membuat Claude Code, Codex, Cursor, OpenCode dan Hermes menulis konten Islam dan konten berbahasa Indonesia yang bisa diperiksa oleh guru, ditambah 10 skill alur kerja umum (satu untuk tiap keterampilan teratas 2027 versi WEF, lihat [Workflow skills](#workflow-skills-wef-top-10-skills-for-2027)).
 
 ### Pasang
 
