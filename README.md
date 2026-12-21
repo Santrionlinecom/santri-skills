@@ -17,6 +17,14 @@
 
 <p align="center"><img src="docs/demo.png" alt="Before: an AI cites 'Bukhari no. 8012' narrated by Abu Hurairah, a number that does not exist. After hadith-takhrij: Sahih al-Bukhari 1 and Sahih Muslim 1907, narrated by 'Umar ibn al-Khattab." width="900"></p>
 
+## Try a citation check / Coba periksa rujukan
+
+Open [Tuhfatul Muhtaj in the SantriOnline library](https://app.santrionline.com/kitab/syamilah-3226) and use [kitab-citation](skills/kitab-citation/SKILL.md) with this prompt:
+
+> Pisahkan judul kitab dari nama penulis catatan pinggir. Sebutkan hanya data yang terlihat. Jika edisi, jilid, atau halaman belum diketahui, tandai “belum terverifikasi”.
+
+Check the result against the source. A catalogue record alone cannot verify a quotation. [Browse other books](https://app.santrionline.com/kitab).
+
 ## Install
 
 **Any agent (skills CLI):**
